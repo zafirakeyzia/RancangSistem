@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a2332">
+    <title>RancangSistem - Platform Konstruksi Digital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="manifest" href="#" id="manifest-placeholder">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+        
+        :root {
+            --primary: #1a2332;
+            --secondary: #2c3e50;
+            --accent: #ffc107;
+            --accent-orange: #ff6b35;
+            --light: #ecf0f1;
+            --success: #27ae60;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        /* Navbar */
+        .navbar-custom {
+            background: var(--primary);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            color: white !important;
+            font-size: 1.5rem;
+        }
+        
+        .navbar-brand i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 600;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent) !important;
+        }
+        
+        /* Main Container */
+        .main-container {
+            margin-top: 90px;
+            padding-bottom: 30px;
+        }
+        
+        /* Cards */
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            font-weight: 700;
+            padding: 1.2rem;
+            border-radius: 15px 15px 0 0 !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-header-custom i {
+            color: var(--accent);
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        /* Buttons */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-orange) 100%);
+            border: none;
+            color: var(--primary);
+            font-weight: 700;
+            padding: 12px 30px;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255,193,7,0.4);
+        }
+        
+        .btn-secondary-custom {
+            background: var(--secondary);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 25px;
+        }
+        
+        /* Dashboard Stats */
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .stat-card p {
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+        
+        /* Progress Bar */
+        .progress-custom {
+            height: 25px;
+            border-radius: 15px;
+            background: #ecf0f1;
+        }
+        
+        .progress-bar-custom {
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-orange) 100%);
+            font-weight: 700;
+            border-radius: 15px;
+        }
+        
+        /* Form Inputs */
+        .form-control, .form-select {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 0.2rem rgba(255,193,7,0.25);
+        }
+        
+        .form-label {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        
+        /* Project Timeline */
+        .timeline-item {
+            border-left: 3px solid var(--accent);
+            padding-left: 20px;
+            padding-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        
+        .timeline-item.completed::before {
+            background: var(--success);
+        }
+        
+        .timeline-item.completed {
+            border-left-color: var(--success);
+        }
+        
+        /* Bid Card */
+        .bid-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent);
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        /* Rating */
+        .rating-stars {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        /* Document Item */
+        .document-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .document-item i {
+            font-size: 2rem;
+            color: var(--accent-orange);
+        }
+        
+        /* Modal Custom */
+        .modal-header-custom {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Photo Gallery */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .photo-item {
+            position: relative;
+            padding-bottom: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        
+        .photo-item img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .photo-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Notification Badge */
+        .notification-badge {
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-left: 5px;
+        }
+        
+        /* Hide sections initially */
+        .section-content {
+            display: none;
+        }
+        
+        .section-content.active {
+            display: block;
+        }
+        
+        /* Loading Spinner */
+        .spinner-custom {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--accent);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+            
+            .stat-card {
+                padding: 15px;
+            }
+            
+            .stat-card h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-hard-hat"></i>RancangSistem
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('dashboard')">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('kalkulator')">
+                            <i class="fas fa-calculator"></i> Kalkulator RAB
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('proyek')">
+                            <i class="fas fa-tasks"></i> Proyek Saya
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('bidding')">
+                            <i class="fas fa-gavel"></i> Bidding
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('dokumen')">
+                            <i class="fas fa-folder"></i> Dokumen
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container main-container">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section-content active">
+            <h2 class="mb-4" style="color: var(--primary); font-weight: 800;">
+                <i class="fas fa-chart-line" style="color: var(--accent);"></i> Dashboard
+            </h2>
+            
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <i class="fas fa-project-diagram" style="color: var(--accent);"></i>
+                        <h3 id="totalProjects">0</h3>
+                        <p>Total Proyek</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <i class="fas fa-hourglass-half" style="color: var(--accent-orange);"></i>
+                        <h3 id="activeProjects">0</h3>
+                        <p>Proyek Aktif</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                        <h3 id="completedProjects">0</h3>
+                        <p>Proyek Selesai</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <i class="fas fa-money-bill-wave" style="color: var(--success);"></i>
+                        <h3 id="totalBudget">Rp 0</h3>
+                        <p>Total Budget</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-lg-8">
+                    <div class="card card-custom">
+                        <div class="card-header-custom">
+                            <i class="fas fa-chart-bar"></i> Proyek Aktif
+                        </div>
+                        <div class="card-body">
+                            <div id="activeProjectsList">
+                                <p class="text-center text-muted">Belum ada proyek aktif</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card card-custom">
+                        <div class="card-header-custom">
+                            <i class="fas fa-bell"></i> Notifikasi
+                        </div>
+                        <div class="card-body">
+                            <div id="notificationsList">
+                                <p class="text-muted small">Tidak ada notifikasi baru</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kalkulator RAB Section -->
+        <div id="kalkulator" class="section-content">
+            <h2 class="mb-4" style="color: var(--primary); font-weight: 800;">
+                <i class="fas fa-calculator" style="color: var(--accent);"></i> Kalkulator RAB Cepat
+            </h2>
+            
+            <div class="card card-custom">
+                <div class="card-header-custom">
+                    <i class="fas fa-ruler-combined"></i> Estimasi Biaya Konstruksi
+                </div>
+                <div class="card-body">
+                    <form id="rabForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Luas Bangunan (m²)</label>
+                                <input type="number" class="form-control" id="luasBangunan" placeholder="Contoh: 100" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Jenis Material</label>
+                                <select class="form-select" id="jenisMaterial" required>
+                                    <option value="">Pilih Material</option>
+                                    <option value="3500000">Ekonomis (Rp 3.5 jt/m²)</option>
+                                    <option value="5000000">Standar (Rp 5 jt/m²)</option>
+                                    <option value="7500000">Premium (Rp 7.5 jt/m²)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Lokasi Proyek</label>
+                                <select class="form-select" id="lokasi" required>
+                                    <option value="">Pilih Lokasi</option>
+                                    <option value="1.0">Jawa (Normal)</option>
+                                    <option value="1.15">Sumatra (+15%)</option>
+                                    <option value="1.25">Kalimantan (+25%)</option>
+                                    <option value="1.35">Sulawesi (+35%)</option>
+                                    <option value="1.5">Papua (+50%)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Jumlah Lantai</label>
+                                <input type="number" class="form-control" id="jumlahLantai" value="1" min="1" max="10" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary-custom w-100 mt-3">
+                            <i class="fas fa-calculator"></i> Hitung Estimasi Biaya
+                        </button>
+                    </form>
+                    
+                    <div id="rabResult" class="mt-4" style="display: none;">
+                        <div class="alert" style="background: linear-gradient(135deg, var(--accent) 0%, var(--accent-orange) 100%); border: none;">
+                            <h4 class="text-white mb-3"><i class="fas fa-file-invoice-dollar"></i> Hasil Estimasi RAB</h4>
+                            <div class="bg-white p-4 rounded">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <p class="mb-2"><strong>Biaya Per m²:</strong></p>
+                                        <h5 style="color: var(--primary);" id="biayaPerMeter"></h5>
+                                    </div>
+                                    <div class="col-6">
+                                        <p class="mb-2"><strong>Total Estimasi:</strong></p>
+                                        <h4 style="color: var(--accent-orange); font-weight: 800;" id="totalBiaya"></h4>
+                                    </div>
+                                </div>
+                                <hr>
+                                <h6 class="mb-3"><strong>Rincian Biaya:</strong></h6>
+                                <div id="rincianBiaya"></div>
+                                <button class="btn btn-secondary-custom mt-3" onclick="saveToProjects()">
+                                    <i class="fas fa-save"></i> Simpan & Ajukan Proyek
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proyek Section -->
+        <div id="proyek" class="section-content">
+            <h2 class="mb-4" style="color: var(--primary); font-weight: 800;">
+                <i class="fas fa-tasks" style="color: var(--accent);"></i> Manajemen Proyek
+            </h2>
+            
+            <div id="projectsList">
+                <div class="text-center py-5">
+                    <i class="fas fa-folder-open" style="font-size: 4rem; color: #ddd;"></i>
+                    <p class="text-muted mt-3">Belum ada proyek. Gunakan Kalkulator RAB untuk memulai!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bidding Section -->
+        <div id="bidding" class="section-content">
+            <h2 class="mb-4" style="color: var(--primary); font-weight: 800;">
+                <i class="fas fa-gavel" style="color: var(--accent);"></i> Sistem Bidding
+            </h2>
+            
+            <div class="card card-custom">
+                <div class="card-header-custom">
+                    <i class="fas fa-list"></i> Daftar Penawaran Kontraktor
+                </div>
+                <div class="card-body">
+                    <div id="biddingList">
+                        <p class="text-muted text-center">Belum ada penawaran dari kontraktor</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card card-custom mt-4">
+                <div class="card-header-custom">
+                    <i class="fas fa-star"></i> Kontraktor Terverifikasi
+                </div>
+                <div class="card-body">
+                    <div class="row" id="contractorsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dokumen Section -->
+        <div id="dokumen" class="section-content">
+            <h2 class="mb-4" style="color: var(--primary); font-weight: 800;">
+                <i class="fas fa-folder" style="color: var(--accent);"></i> Dokumen Digital
+            </h2>
+            
+            <div class="card card-custom">
+                <div class="card-header-custom">
+                    <i class="fas fa-file-alt"></i> Dokumen Proyek
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-primary-custom mb-3" onclick="uploadDocument()">
+                        <i class="fas fa-upload"></i> Upload Dokumen
+                    </button>
+                    <div id="documentsList">
+                        <div class="document-item">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-file-pdf me-3"></i>
+                                <div>
+                                    <strong>Contoh SPK - Pembangunan Rumah</strong>
+                                    <p class="text-muted small mb-0">Ukuran: 2.4 MB | Upload: 15 Nov 2025</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-secondary-custom">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Proyek -->
+    <div class="modal fade" id="projectModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header modal-header-custom">
+                    <h5 class="modal-title"><i class="fas fa-project-diagram"></i> Detail Proyek</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="projectModalBody">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register(createServiceWorker())
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed'));
+        }
+
+        function createServiceWorker() {
+            const swCode = `
+                const CACHE_NAME = 'rancangsistem-v1';
+                const urlsToCache = ['/'];
+                
+                self.addEventListener('install', event => {
+                    event.waitUntil(
+                        caches.open(CACHE_NAME)
+                            .then(cache => cache.addAll(urlsToCache))
+                    );
+                });
+                
+                self.addEventListener('fetch', event => {
+                    event.respondWith(
+                        caches.match(event.request)
+                            .then(response => response || fetch(event.request))
+                    );
+                });
+            `;
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            return URL.createObjectURL(blob);
+        }
+
+        // Web App Manifest
+        const manifest = {
+            name: 'RancangSistem',
+            short_name: 'RancangSistem',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#1a2332',
+            theme_color: '#1a2332',
+            description: 'Platform Konstruksi Digital',
+            icons: [{
+                src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="0.9em" font-size="90">🏗️</text></svg>',
+                sizes: '192x192',
+                type: 'image/svg+xml'
+            }]
+        };
+        
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        document.getElementById('manifest-placeholder').setAttribute('href', manifestURL);
+
+        // Data Storage
+        const Storage = {
+            save: (key, data) => localStorage.setItem(key, JSON.stringify(data)),
+            get: (key) => JSON.parse(localStorage.getItem(key) || 'null'),
+            getArray: (key) => JSON.parse(localStorage.getItem(key) || '[]')
+        };
+
+        // Initialize contractors data
+        const contractors = [
+            { id: 1, name: 'PT Karya Mandiri', rating: 4.8, projects: 45, specialty: 'Rumah Tinggal', verified: true },
+            { id: 2, name: 'CV Bangun Jaya', rating: 4.6, projects: 32, specialty: 'Komersial', verified: true },
+            { id: 3, name: 'PT Konstruksi Prima', rating: 4.9, projects: 67, specialty: 'Industrial', verified: true },
+            { id: 4, name: 'CV Trijaya Builder', rating: 4.7, projects: 28, specialty: 'Renovasi', verified: true }
+        ];
+        Storage.save('contractors', contractors);
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            if (sectionId === 'dashboard') updateDashboard();
+            if (sectionId === 'proyek') loadProjects();
+            if (sectionId === 'bidding') loadBidding();
+        }
+
+        // RAB Calculator
+        document.getElementById('rabForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const luas = parseFloat(document.getElementById('luasBangunan').value);
+            const material = parseFloat(document.getElementById('jenisMaterial').value);
+            const lokasi = parseFloat(document.getElementById('lokasi').value);
+            const lantai = parseInt(document.getElementById('jumlahLantai').value);
+            
+            const biayaDasar = luas * material * lokasi;
+            const biayaLantai = lantai > 1 ? biayaDasar * 0.15 * (lantai - 1) : 0;
+            const total = biayaDasar + biayaLantai;
+            
+            // Rincian
+            const pondasi = total * 0.20;
+            const struktur = total * 0.30;
+            const atap = total * 0.15;
+            const finishing = total * 0.25;
+            const mep = total * 0.10;
+            
+            document.getElementById('biayaPerMeter').textContent = formatRupiah(material * lokasi);
+            document.getElementById('totalBiaya').textContent = formatRupiah(total);
+            
+            document.getElementById('rincianBiaya').innerHTML = `
+                <div class="row">
+                    <div class="col-6 mb-2"><strong>Pondasi & Struktur Bawah:</strong></div>
+                    <div class="col-6 mb-2 text-end">${formatRupiah(pondasi)}</div>
+                    <div class="col-6 mb-2"><strong>Struktur Utama:</strong></div>
+                    <div class="col-6 mb-2 text-end">${formatRupiah(struktur)}</div>
+                    <div class="col-6 mb-2"><strong>Atap & Rangka:</strong></div>
+                    <div class="col-6 mb-2 text-end">${formatRupiah(atap)}</div>
+                    <div class="col-6 mb-2"><strong>Finishing & Interior:</strong></div>
+                    <div class="col-6 mb-2 text-end">${formatRupiah(finishing)}</div>
+                    <div class="col-6 mb-2"><strong>MEP (Listrik, Air, AC):</strong></div>
+                    <div class="col-6 mb-2 text-end">${formatRupiah(mep)}</div>
+                </div>
+            `;
+            
+            document.getElementById('rabResult').style.display = 'block';
+            
+            // Save calculation
+            Storage.save('lastCalculation', { luas, material, lokasi, lantai, total });
+        });
+
+        function saveToProjects() {
+            const calc = Storage.get('lastCalculation');
+            if (!calc) return;
+            
+            const projects = Storage.getArray('projects');
+            const newProject = {
+                id: Date.now(),
+                name: `Proyek Bangunan ${calc.luas}m²`,
+                luas: calc.luas,
+                budget: calc.total,
+                status: 'planning',
+                progress: 0,
+                createdAt: new Date().toISOString(),
+                timeline: [
+                    { phase: 'Perencanaan', progress: 0, status: 'pending' },
+                    { phase: 'Pondasi', progress: 0, status: 'pending' },
+                    { phase: 'Struktur', progress: 0, status: 'pending' },
+                    { phase: 'Atap', progress: 0, status: 'pending' },
+                    { phase: 'Finishing', progress: 0, status: 'pending' }
+                ],
+                photos: [],
+                bids: []
+            };
+            
+            projects.push(newProject);
+            Storage.save('projects', projects);
+            
+            alert('✅ Proyek berhasil disimpan! Silakan cek menu "Proyek Saya"');
+            showSection('proyek');
+        }
+
+        // Update Dashboard
+        function updateDashboard() {
+            const projects = Storage.getArray('projects');
+            const active = projects.filter(p => p.status === 'active').length;
+            const completed = projects.filter(p => p.status === 'completed').length;
+            const totalBudget = projects.reduce((sum, p) => sum + p.budget, 0);
+            
+            document.getElementById('totalProjects').textContent = projects.length;
+            document.getElementById('activeProjects').textContent = active;
+            document.getElementById('completedProjects').textContent = completed;
+            document.getElementById('totalBudget').textContent = formatRupiah(totalBudget);
+            
+            // Active Projects List
+            const activeProjectsList = document.getElementById('activeProjectsList');
+            const activeProjects = projects.filter(p => p.status === 'active' || p.status === 'planning');
+            
+            if (activeProjects.length === 0) {
+                activeProjectsList.innerHTML = '<p class="text-center text-muted">Belum ada proyek aktif</p>';
+            } else {
+                activeProjectsList.innerHTML = activeProjects.map(p => `
+                    <div class="mb-3 pb-3 border-bottom">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="mb-0"><strong>${p.name}</strong></h6>
+                            <span class="badge" style="background: var(--accent); color: var(--primary);">${p.status === 'planning' ? 'Perencanaan' : 'Aktif'}</span>
+                        </div>
+                        <div class="progress progress-custom mb-2">
+                            <div class="progress-bar progress-bar-custom" style="width: ${p.progress}%">${p.progress}%</div>
+                        </div>
+                        <small class="text-muted">Budget: ${formatRupiah(p.budget)}</small>
+                        <button class="btn btn-sm btn-secondary-custom float-end" onclick="viewProject(${p.id})">
+                            <i class="fas fa-eye"></i> Detail
+                        </button>
+                    </div>
+                `).join('');
+            }
+            
+            // Notifications
+            const notifications = Storage.getArray('notifications');
+            const notificationsList = document.getElementById('notificationsList');
+            
+            if (notifications.length === 0) {
+                notificationsList.innerHTML = '<p class="text-muted small">Tidak ada notifikasi baru</p>';
+            } else {
+                notificationsList.innerHTML = notifications.slice(0, 5).map(n => `
+                    <div class="mb-2 pb-2 border-bottom">
+                        <small><strong>${n.title}</strong></small>
+                        <p class="small text-muted mb-0">${n.message}</p>
+                        <small class="text-muted">${formatDate(n.date)}</small>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Load Projects
+        function loadProjects() {
+            const projects = Storage.getArray('projects');
+            const projectsList = document.getElementById('projectsList');
+            
+            if (projects.length === 0) {
+                projectsList.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-folder-open" style="font-size: 4rem; color: #ddd;"></i>
+                        <p class="text-muted mt-3">Belum ada proyek. Gunakan Kalkulator RAB untuk memulai!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            projectsList.innerHTML = projects.map(p => `
+                <div class="card card-custom mb-3">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5><i class="fas fa-building" style="color: var(--accent);"></i> ${p.name}</h5>
+                                <p class="text-muted mb-2">Luas: ${p.luas}m² | Budget: ${formatRupiah(p.budget)}</p>
+                                <div class="progress progress-custom mb-2">
+                                    <div class="progress-bar progress-bar-custom" style="width: ${p.progress}%">${p.progress}%</div>
+                                </div>
+                                <small class="text-muted">Dibuat: ${formatDate(p.createdAt)}</small>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <span class="badge mb-2" style="background: var(--${getStatusColor(p.status)}); padding: 8px 15px;">${getStatusText(p.status)}</span>
+                                <br>
+                                <button class="btn btn-primary-custom btn-sm mt-2" onclick="viewProject(${p.id})">
+                                    <i class="fas fa-eye"></i> Lihat Detail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // View Project Detail
+        function viewProject(projectId) {
+            const projects = Storage.getArray('projects');
+            const project = projects.find(p => p.id === projectId);
+            
+            if (!project) return;
+            
+            const modalBody = document.getElementById('projectModalBody');
+            modalBody.innerHTML = `
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h6><strong>Informasi Proyek</strong></h6>
+                        <p class="mb-1"><strong>Nama:</strong> ${project.name}</p>
+                        <p class="mb-1"><strong>Luas:</strong> ${project.luas}m²</p>
+                        <p class="mb-1"><strong>Budget:</strong> ${formatRupiah(project.budget)}</p>
+                        <p class="mb-1"><strong>Status:</strong> <span class="badge" style="background: var(--${getStatusColor(project.status)});">${getStatusText(project.status)}</span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><strong>Progress Keseluruhan</strong></h6>
+                        <div class="progress progress-custom mb-2">
+                            <div class="progress-bar progress-bar-custom" style="width: ${project.progress}%">${project.progress}%</div>
+                        </div>
+                        <button class="btn btn-sm btn-success mt-2" onclick="updateProgress(${projectId})">
+                            <i class="fas fa-edit"></i> Update Progress
+                        </button>
+                        <button class="btn btn-sm btn-primary mt-2" onclick="addPhoto(${projectId})">
+                            <i class="fas fa-camera"></i> Tambah Foto
+                        </button>
+                    </div>
+                </div>
+                
+                <h6 class="mb-3"><strong><i class="fas fa-tasks"></i> Timeline Pekerjaan</strong></h6>
+                <div class="mb-4">
+                    ${project.timeline.map((t, idx) => `
+                        <div class="timeline-item ${t.status === 'completed' ? 'completed' : ''}">
+                            <h6><strong>${t.phase}</strong></h6>
+                            <div class="progress progress-custom mb-2" style="height: 20px;">
+                                <div class="progress-bar ${t.status === 'completed' ? 'bg-success' : 'progress-bar-custom'}" style="width: ${t.progress}%">${t.progress}%</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <h6 class="mb-3"><strong><i class="fas fa-images"></i> Dokumentasi Foto</strong></h6>
+                <div class="photo-gallery mb-4" id="photoGallery-${projectId}">
+                    ${project.photos.length === 0 ? '<p class="text-muted">Belum ada foto dokumentasi</p>' : 
+                        project.photos.map(photo => `
+                            <div class="photo-item">
+                                <img src="${photo.url}" alt="${photo.caption}">
+                            </div>
+                        `).join('')
+                    }
+                </div>
+                
+                <h6 class="mb-3"><strong><i class="fas fa-gavel"></i> Penawaran yang Masuk</strong></h6>
+                <div id="projectBids-${projectId}">
+                    ${project.bids.length === 0 ? '<p class="text-muted">Belum ada penawaran dari kontraktor</p>' :
+                        project.bids.map(bid => `
+                            <div class="bid-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1"><strong>${bid.contractorName}</strong></h6>
+                                        <div class="rating-stars mb-1">
+                                            ${'★'.repeat(Math.floor(bid.rating))}${'☆'.repeat(5-Math.floor(bid.rating))}
+                                            <small class="text-muted">(${bid.rating})</small>
+                                        </div>
+                                        <p class="mb-0 small text-muted">Estimasi waktu: ${bid.duration} hari</p>
+                                    </div>
+                                    <div class="text-end">
+                                        <h5 class="mb-2" style="color: var(--accent-orange);">${formatRupiah(bid.price)}</h5>
+                                        <button class="btn btn-sm btn-primary-custom" onclick="acceptBid(${projectId}, ${bid.id})">
+                                            <i class="fas fa-check"></i> Terima
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')
+                    }
+                </div>
+            `;
+            
+            const modal = new bootstrap.Modal(document.getElementById('projectModal'));
+            modal.show();
+        }
+
+        // Update Progress
+        function updateProgress(projectId) {
+            const newProgress = prompt('Masukkan progress keseluruhan (0-100):');
+            if (newProgress === null) return;
+            
+            const progress = parseInt(newProgress);
+            if (isNaN(progress) || progress < 0 || progress > 100) {
+                alert('❌ Progress harus antara 0-100');
+                return;
+            }
+            
+            const projects = Storage.getArray('projects');
+            const project = projects.find(p => p.id === projectId);
+            project.progress = progress;
+            
+            if (progress === 100) {
+                project.status = 'completed';
+            } else if (progress > 0) {
+                project.status = 'active';
+            }
+            
+            Storage.save('projects', projects);
+            
+            // Add notification
+            addNotification('Progress Updated', `Progress proyek "${project.name}" diperbarui menjadi ${progress}%`);
+            
+            alert('✅ Progress berhasil diperbarui!');
+            viewProject(projectId);
+        }
+
+        // Add Photo
+        function addPhoto(projectId) {
+            const caption = prompt('Masukkan keterangan foto:');
+            if (!caption) return;
+            
+            const projects = Storage.getArray('projects');
+            const project = projects.find(p => p.id === projectId);
+            
+            // Simulate photo upload with placeholder
+            const photoUrl = `https://via.placeholder.com/300x300/1a2332/ffc107?text=${encodeURIComponent(caption)}`;
+            
+            project.photos.push({
+                id: Date.now(),
+                url: photoUrl,
+                caption: caption,
+                date: new Date().toISOString()
+            });
+            
+            Storage.save('projects', projects);
+            addNotification('Foto Ditambahkan', `Foto baru ditambahkan ke proyek "${project.name}"`);
+            
+            alert('✅ Foto berhasil ditambahkan!');
+            viewProject(projectId);
+        }
+
+        // Load Bidding
+        function loadBidding() {
+            const projects = Storage.getArray('projects');
+            const contractors = Storage.get('contractors') || [];
+            
+            // Generate sample bids for active projects
+            projects.forEach(project => {
+                if (!project.bids || project.bids.length === 0) {
+                    project.bids = contractors.slice(0, 2).map((c, idx) => ({
+                        id: Date.now() + idx,
+                        contractorName: c.name,
+                        rating: c.rating,
+                        price: project.budget * (0.95 - idx * 0.05),
+                        duration: 90 + idx * 30,
+                        contractorId: c.id
+                    }));
+                }
+            });
+            Storage.save('projects', projects);
+            
+            // Display bidding list
+            const biddingList = document.getElementById('biddingList');
+            const projectsWithBids = projects.filter(p => p.bids && p.bids.length > 0);
+            
+            if (projectsWithBids.length === 0) {
+                biddingList.innerHTML = '<p class="text-muted text-center">Belum ada penawaran dari kontraktor</p>';
+            } else {
+                biddingList.innerHTML = projectsWithBids.map(p => `
+                    <h6 class="mb-3"><strong>${p.name}</strong></h6>
+                    ${p.bids.map(bid => `
+                        <div class="bid-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1"><strong>${bid.contractorName}</strong></h6>
+                                    <div class="rating-stars mb-1">
+                                        ${'★'.repeat(Math.floor(bid.rating))}${'☆'.repeat(5-Math.floor(bid.rating))}
+                                        <small class="text-muted">(${bid.rating})</small>
+                                    </div>
+                                    <p class="mb-0 small text-muted">Estimasi waktu: ${bid.duration} hari</p>
+                                </div>
+                                <div class="text-end">
+                                    <h5 class="mb-2" style="color: var(--accent-orange);">${formatRupiah(bid.price)}</h5>
+                                    <button class="btn btn-sm btn-primary-custom" onclick="acceptBid(${p.id}, ${bid.id})">
+                                        <i class="fas fa-check"></i> Terima Penawaran
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                    <hr class="my-4">
+                `).join('');
+            }
+            
+            // Display contractors
+            const contractorsList = document.getElementById('contractorsList');
+            contractorsList.innerHTML = contractors.map(c => `
+                <div class="col-md-6 mb-3">
+                    <div class="card card-custom h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h6><strong>${c.name}</strong></h6>
+                                    ${c.verified ? '<span class="badge bg-success"><i class="fas fa-check-circle"></i> Terverifikasi</span>' : ''}
+                                </div>
+                                <div class="rating-stars">
+                                    ${'★'.repeat(Math.floor(c.rating))}${'☆'.repeat(5-Math.floor(c.rating))}
+                                </div>
+                            </div>
+                            <p class="text-muted small mb-2"><i class="fas fa-briefcase"></i> ${c.projects} Proyek Selesai</p>
+                            <p class="text-muted small mb-2"><i class="fas fa-tools"></i> Spesialisasi: ${c.specialty}</p>
+                            <button class="btn btn-sm btn-secondary-custom w-100 mt-2" onclick="contactContractor(${c.id})">
+                                <i class="fas fa-envelope"></i> Hubungi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Accept Bid
+        function acceptBid(projectId, bidId) {
+            if (!confirm('Apakah Anda yakin ingin menerima penawaran ini?')) return;
+            
+            const projects = Storage.getArray('projects');
+            const project = projects.find(p => p.id === projectId);
+            const bid = project.bids.find(b => b.id === bidId);
+            
+            project.status = 'active';
+            project.selectedContractor = bid.contractorName;
+            project.finalPrice = bid.price;
+            
+            Storage.save('projects', projects);
+            addNotification('Penawaran Diterima', `Anda telah menerima penawaran dari ${bid.contractorName} untuk proyek "${project.name}"`);
+            
+            alert(`✅ Penawaran dari ${bid.contractorName} berhasil diterima!`);
+            loadBidding();
+        }
+
+        // Contact Contractor
+        function contactContractor(contractorId) {
+            const contractors = Storage.get('contractors');
+            const contractor = contractors.find(c => c.id === contractorId);
+            alert(`📧 Fitur chat akan segera tersedia!\n\nAnda akan menghubungi: ${contractor.name}`);
+        }
+
+        // Upload Document
+        function uploadDocument() {
+            const docName = prompt('Masukkan nama dokumen:');
+            if (!docName) return;
+            
+            const documentsList = document.getElementById('documentsList');
+            const newDoc = `
+                <div class="document-item">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-file-pdf me-3"></i>
+                        <div>
+                            <strong>${docName}</strong>
+                            <p class="text-muted small mb-0">Ukuran: 1.2 MB | Upload: ${formatDate(new Date().toISOString())}</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-secondary-custom">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+            `;
+            
+            documentsList.insertAdjacentHTML('beforeend', newDoc);
+            alert('✅ Dokumen berhasil diupload!');
+        }
+
+        // Helper Functions
+        function formatRupiah(amount) {
+            return 'Rp ' + amount.toLocaleString('id-ID');
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+
+        function getStatusColor(status) {
+            const colors = {
+                'planning': 'accent',
+                'active': 'accent-orange',
+                'completed': 'success',
+                'paused': 'secondary'
+            };
+            return colors[status] || 'secondary';
+        }
+
+        function getStatusText(status) {
+            const texts = {
+                'planning': 'Perencanaan',
+                'active': 'Aktif',
+                'completed': 'Selesai',
+                'paused': 'Tertunda'
+            };
+            return texts[status] || status;
+        }
+
+        function addNotification(title, message) {
+            const notifications = Storage.getArray('notifications');
+            notifications.unshift({
+                id: Date.now(),
+                title: title,
+                message: message,
+                date: new Date().toISOString(),
+                read: false
+            });
+            Storage.save('notifications', notifications);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDashboard();
+            
+            // Add sample notification
+            const notifications = Storage.getArray('notifications');
+            if (notifications.length === 0) {
+                addNotification('Selamat Datang!', 'Selamat datang di RancangSistem. Mulai proyek Anda dengan Kalkulator RAB!');
+            }
+        });
+    </script>
+</body>
+</html>
